@@ -8,6 +8,9 @@ declare class TextDecoder {
   decode(input: Uint8Array): string
 }
 
+// The Hermes compiler warns about a bare `TextDecoder`, a global it doesn't know by name.
+declare const globalThis: { TextDecoder: typeof TextDecoder }
+
 export type BlobPart = string | ArrayBuffer | ArrayBufferView | Blob
 
 export interface BlobOptions {
@@ -118,7 +121,7 @@ export class Blob {
 
   /** Resolves with the bytes decoded as UTF-8. */
   text(): Promise<string> {
-    const decoder = new TextDecoder()
+    const decoder = new globalThis.TextDecoder()
     const text = decoder.decode(this.#bytes)
     return Promise.resolve(text)
   }
